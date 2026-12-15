@@ -1,5 +1,7 @@
 import customtkinter as ctk
 from auth import hashing, userdb
+from ui_admin.admin_page import AdminPage
+from ui_admin import cinema_db
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("dark-blue")
@@ -72,17 +74,23 @@ class CinemaApp(ctk.CTk):
         self.geometry("1280x720")
         self.resizable(False, False)
         self.current_user = None
+        self.is_admin = False  # Track whether the active user is an admin
+
         self.container = ctk.CTkFrame(self)
         self.container.pack(fill="both", expand=True, padx=20, pady=20)
         self.frames = {}
+
+        # Add AdminPage to the tuple of frames
         for PageClass in (
             LoginPage,
             RegisterPage,
             ChangePasswordPage,
             DashboardPage,
+            AdminPage,
         ):
             frame = PageClass(parent=self.container, controller=self)
             self.frames[PageClass] = frame
+
         self.show_frame(LoginPage)
 
     def show_frame(self, page_class):
@@ -93,6 +101,11 @@ class CinemaApp(ctk.CTk):
         if hasattr(frame, "on_show"):
             frame.on_show()
 
+    def logout(self):
+        """Called by AdminPage (and optionally DashboardPage) to log out cleanly."""
+        self.current_user = None
+        self.is_admin = False
+        self.show_frame(LoginPage)
 
 class LoginPage(ctk.CTkFrame):
 
@@ -101,7 +114,10 @@ class LoginPage(ctk.CTkFrame):
         self.controller = controller
 
         self.label = ctk.CTkLabel(
-            self, text="Movieplex++", font=("Arial", 22, "bold"), text_color="red"
+            self,
+            text="Movieplex++",
+            font=("Arial", 22, "bold"),
+            text_color="red",
         )
         self.label.pack(pady=(20, 15))
 
@@ -153,9 +169,12 @@ class LoginPage(ctk.CTkFrame):
 
         if hashing.check_passwd(password, stored_hash):
             self.controller.current_user = username
+            self.controller.is_admin = bool(is_admin)
 
             if must_change_pass:
                 self.controller.show_frame(ChangePasswordPage)
+            elif self.controller.is_admin:
+                self.controller.show_frame(AdminPage)
             else:
                 self.controller.show_frame(DashboardPage)
         else:
@@ -294,17 +313,20 @@ class ChangePasswordPage(ctk.CTkFrame):
         confirm = self.confirm_pass_entry.get()
 
         if not new_pwd:
-            self.msg_label.configure(text="Parola nu poate fi goală.")
+            self.msg_label.configure(text="Password cannot be empty.")
             return
 
         if new_pwd != confirm:
-            self.msg_label.configure(text="Parolele nu coincid.")
+            self.msg_label.configure(text="Passwords do not match.")
             return
 
         new_hash = hashing.hash_passwd(new_pwd)
         userdb.update_password(self.controller.current_user, new_hash)
-        self.controller.show_frame(DashboardPage)
 
+        if self.controller.is_admin:
+            self.controller.show_frame(AdminPage)
+        else:
+            self.controller.show_frame(DashboardPage)
 
 class DashboardPage(ctk.CTkFrame):
 
@@ -333,6 +355,7 @@ class DashboardPage(ctk.CTkFrame):
 
 if __name__ == "__main__":
     userdb.init_db()
+    cinema_db.init_db()
     userdb.create_default_admin(hashing.hash_passwd("admin123"))
 
     app = CinemaApp()

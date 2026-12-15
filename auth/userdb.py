@@ -77,3 +77,26 @@ def update_password(username: str, new_hash: str) -> bool:
         )
         conn.commit()
         return cursor.rowcount > 0
+
+def list_users() -> list[tuple[str, bool]]:
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT username, is_admin FROM users ORDER BY is_admin DESC, username ASC"
+        )
+        return [(row[0], bool(row[1])) for row in cursor.fetchall()]
+
+
+def set_admin(username: str, make_admin: bool) -> bool:
+    # Protect the root 'admin' account from ever being demoted
+    if username == "admin" and not make_admin:
+        return False
+
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE users SET is_admin = ? WHERE username = ?",
+            (1 if make_admin else 0, username),
+        )
+        conn.commit()
+        return cursor.rowcount > 0
