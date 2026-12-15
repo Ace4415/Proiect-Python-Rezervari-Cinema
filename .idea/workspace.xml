@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d871ae20-c3c8-45dc-8b3d-6430b942c9df" name="Changes" comment="Initial commit - structura de baza">
-      <change afterPath="$PROJECT_DIR$/models/users.py" afterDir="false" />
-    </list>
+    <list default="true" id="d871ae20-c3c8-45dc-8b3d-6430b942c9df" name="Changes" comment="Initial commit - structura de baza" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,12 +25,12 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Ace4415/Proiect-Python-Rezervari-Cinema",
-    "accountId": "303cbe34-5db4-4c97-a3a4-db8963b0b925"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Ace4415/Proiect-Python-Rezervari-Cinema&quot;,
+    &quot;accountId&quot;: &quot;303cbe34-5db4-4c97-a3a4-db8963b0b925&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0068652959355777" />
@@ -92,13 +90,22 @@
       <entry key="W1" value="33.99762921183808" />
     </decayedShown>
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "git-widget-placeholder": "Roni",
-    "node.js.selected.package.tslint": "(autodetect)"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;git-widget-placeholder&quot;: &quot;Roni&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
+    <task id="LOCAL-00001" summary="Initial commit - structura de baza">
+      <option name="closed" value="true" />
+      <created>1797330608391</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797330608391</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -111,5 +118,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit - structura de baza" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit - structura de baza" />
   </component>
 </project>
