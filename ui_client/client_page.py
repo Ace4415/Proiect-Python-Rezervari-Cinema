@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 import customtkinter as ctk
 
-import booking_db as bdb
+import ui_client.booking_db as bdb
 
 cdb = bdb.cdb  # same cinema_db module the admin page uses
 

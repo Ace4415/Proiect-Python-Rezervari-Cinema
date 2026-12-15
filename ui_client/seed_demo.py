@@ -1,6 +1,6 @@
 """Optional: fills the cinema with demo movies + screenings (next 3 days).
 
-Run from the project root:   python "Ui Client/seed_demo.py"
+Run from the project root:   python "ui_client/seed_demo.py"
 Safe to run more than once (clashing screenings are simply skipped).
 """
 

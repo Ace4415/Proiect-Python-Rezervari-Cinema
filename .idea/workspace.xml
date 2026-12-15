@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d871ae20-c3c8-45dc-8b3d-6430b942c9df" name="Changes" comment="Initial commit - structura de baza" />
+    <list default="true" id="d871ae20-c3c8-45dc-8b3d-6430b942c9df" name="Changes" comment="Initial commit - structura de baza">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ui Client/booking_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui_client/booking_db.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ui Client/client_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui_client/client_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ui Client/seed_demo.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui_client/seed_demo.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth/uiAuthTest.py" beforeDir="false" afterPath="$PROJECT_DIR$/auth/uiAuthTest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ui_admin/cinema_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/ui_admin/cinema_db.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -90,12 +97,13 @@
       <entry key="W1" value="33.99762921183808" />
     </decayedShown>
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;git-widget-placeholder&quot;: &quot;Roni&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.uiAuthTest.executor": "Run",
+    "git-widget-placeholder": "main",
+    "node.js.selected.package.tslint": "(autodetect)"
   }
-}</component>
+}]]></component>
   <component name="TaskManager">
     <task id="LOCAL-00001" summary="Initial commit - structura de baza">
       <option name="closed" value="true" />

@@ -1,14 +1,16 @@
 import math
 import sqlite3
+from pathlib import Path
 
 DB_NAME = "cinema.db"
 HALLS = ("A", "B")
 OPEN_HOUR = 8
 DAY_MINUTES = 18 * 60  # 08:00 -> 02:00 (1080 minutes)
 
+DB_PATH = Path(__file__).resolve().parent / "cinema.db"
 
 def _connect():
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
