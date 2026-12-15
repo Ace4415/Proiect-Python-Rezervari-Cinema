@@ -8,4 +8,8 @@
     <orderEntry type="jdk" jdkName="Python 3.13 (Proiect-Python-Rezervari-Cinema)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
+  <component name="PackageRequirementsSettings" />
+  <component name="PyDocumentationSettings" />
+  <component name="ReSTService" />
+  <component name="TestRunnerService" />
 </module>

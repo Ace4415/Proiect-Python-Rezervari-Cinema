@@ -2,6 +2,7 @@ import customtkinter as ctk
 from auth import hashing, userdb
 from ui_admin.admin_page import AdminPage
 from ui_admin import cinema_db
+from ui_client.client_page import ClientPage  # update module path if stored in a subfolder
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("dark-blue")
@@ -60,6 +61,7 @@ class PasswordEntry(ctk.CTkFrame):
         if hasattr(self.entry, "_activate_placeholder"):
             self.entry._activate_placeholder()
 
+
 def reset_entry(entry: ctk.CTkEntry):
     entry.delete(0, "end")
     if hasattr(entry, "_activate_placeholder"):
@@ -74,19 +76,19 @@ class CinemaApp(ctk.CTk):
         self.geometry("1280x720")
         self.resizable(False, False)
         self.current_user = None
-        self.is_admin = False  # Track whether the active user is an admin
+        self.is_admin = False
 
         self.container = ctk.CTkFrame(self)
         self.container.pack(fill="both", expand=True, padx=20, pady=20)
         self.frames = {}
 
-        # Add AdminPage to the tuple of frames
         for PageClass in (
             LoginPage,
             RegisterPage,
             ChangePasswordPage,
             DashboardPage,
             AdminPage,
+            ClientPage,
         ):
             frame = PageClass(parent=self.container, controller=self)
             self.frames[PageClass] = frame
@@ -102,10 +104,11 @@ class CinemaApp(ctk.CTk):
             frame.on_show()
 
     def logout(self):
-        """Called by AdminPage (and optionally DashboardPage) to log out cleanly."""
+        """Called by AdminPage, ClientPage, and DashboardPage to log out cleanly."""
         self.current_user = None
         self.is_admin = False
         self.show_frame(LoginPage)
+
 
 class LoginPage(ctk.CTkFrame):
 
@@ -176,7 +179,7 @@ class LoginPage(ctk.CTkFrame):
             elif self.controller.is_admin:
                 self.controller.show_frame(AdminPage)
             else:
-                self.controller.show_frame(DashboardPage)
+                self.controller.show_frame(ClientPage)
         else:
             self.error_label.configure(text="Username or password incorrect")
 
@@ -326,7 +329,8 @@ class ChangePasswordPage(ctk.CTkFrame):
         if self.controller.is_admin:
             self.controller.show_frame(AdminPage)
         else:
-            self.controller.show_frame(DashboardPage)
+            self.controller.show_frame(ClientPage)
+
 
 class DashboardPage(ctk.CTkFrame):
 
@@ -343,7 +347,7 @@ class DashboardPage(ctk.CTkFrame):
             self,
             text="Log out",
             fg_color="red",
-            command=lambda: controller.show_frame(LoginPage),
+            command=controller.logout,
         )
         self.logout_btn.pack(pady=20)
 
